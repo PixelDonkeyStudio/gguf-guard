@@ -111,10 +111,12 @@ def verdict_for(findings: list[Finding], incomplete: bool = False) -> tuple[str,
     severities = {f.severity for f in findings}
     if "critical" in severities or score >= 60:
         verdict = "MALICIOUS"
-    elif severities & {"high", "medium"} or score >= 15:
+    elif "high" in severities:
         verdict = "SUSPICIOUS"
     elif incomplete:
         verdict = "INCOMPLETE"
+    elif "medium" in severities or score >= 15:
+        verdict = "SUSPICIOUS"
     else:
         verdict = "CLEAN"
     return verdict, score

@@ -134,9 +134,17 @@ class _Reader:
             count = self.unpack("<Q")
             if count > _MAX_COUNT:
                 raise GGUFError(f"implausible array length {count}")
-            # Keep large token arrays out of memory: only retain small ones.
-            values = [self.value(elem_type, depth + 1) for _ in range(count)]
-            return values if count <= 1024 else f"<array of {count}>"
+            if count <= 1024:
+                return [self.value(elem_type, depth + 1) for _ in range(count)]
+            # Skip large arrays (e.g. tokenizer vocab) without materializing:
+            # fixed-size elements can be seek-skipped, strings must be walked.
+            fmt = _VALUE_FORMATS.get(elem_type)
+            if fmt is not None:
+                self.fh.seek(struct.calcsize(fmt) * count, 1)
+            else:
+                for _ in range(count):
+                    self.value(elem_type, depth + 1)
+            return f"<array of {count}>"
         raise GGUFError(f"unknown metadata value type {type_id}")
 
 
@@ -178,7 +186,7 @@ def parse_gguf(path: str | Path) -> GGUFHeader:
             tensors.append(TensorInfo(name, dims, type_id, offset))
 
         alignment = metadata.get("general.alignment", 32)
-        if not isinstance(alignment, int) or alignment <= 0 or alignment > 4096:
+        if not isinstance(alignment, int) or alignment <= 0 or alignment > 4096 or alignment & (alignment - 1):
             alignment = 32
         pos = fh.tell()
         data_start = (pos + alignment - 1) // alignment * alignment

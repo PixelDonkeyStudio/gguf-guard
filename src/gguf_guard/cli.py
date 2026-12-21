@@ -98,7 +98,9 @@ def main(argv: list[str] | None = None) -> int:
         for result in results:
             _print_human(result)
 
-    return max(EXIT_CODES[r.verdict] for r in results)
+    priority = {"CLEAN": 0, "SUSPICIOUS": 1, "INCOMPLETE": 2, "MALICIOUS": 3}
+    worst = max(results, key=lambda r: priority[r.verdict])
+    return EXIT_CODES[worst.verdict]
 
 
 if __name__ == "__main__":

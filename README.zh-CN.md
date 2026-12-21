@@ -5,11 +5,11 @@
 [![许可证: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![依赖: 无](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#安装)
-[![测试: 17 通过](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](#开发)
+[![测试: 19 通过](https://img.shields.io/badge/tests-19%20passing-brightgreen.svg)](#开发)
 
 **在 8/16 GB 显卡上运行 GGUF 之前，先检查它是不是想反过来运行你。**
 
-![gguf-guard 终端演示](assets/demo.gif)
+![gguf-guard 终端演示](assets/demo.svg)
 
 ```bash
 pip install . && gguf-guard scan model.gguf
@@ -111,10 +111,10 @@ python -m unittest discover -s tests -v
 
 面向 8/16 GB 本地 AI 甜点区的免费工具——真机实测，不是估算：
 
-- **[gguf-guard](https://github.com/lyklm/gguf-guard)** — 运行前扫描 GGUF（chat_template、尾部字节、Modelfile）
-- **[local-donkey-skills](https://github.com/lyklm/local-donkey-skills)** — 六个 8/16 GB 本地 AI Agent 技能
-- **[Local LLM Fit Checker](https://huggingface.co/spaces/lyklm/local-llm-fit-checker)** — 你的显卡装得下吗？+ 浏览器内模板扫描
-- **[gguf-guard Hugging Face 版](https://huggingface.co/spaces/lyklm/gguf-guard)** — 粘贴即扫，不上传
+- **[gguf-guard](https://github.com/PixelDonkeyStudio/gguf-guard)** — 运行前扫描 GGUF（chat_template、尾部字节、Modelfile）
+- **[local-donkey-skills](https://github.com/PixelDonkeyStudio/local-donkey-skills)** — 六个 8/16 GB 本地 AI Agent 技能
+- **[Local LLM Fit Checker](https://huggingface.co/spaces/PixelDonkeyStudio/local-llm-fit-checker)** — 你的显卡装得下吗？+ 浏览器内模板扫描
+- **[gguf-guard Hugging Face 版](https://huggingface.co/spaces/PixelDonkeyStudio/gguf-guard)** — 粘贴即扫，不上传
 - **[Local Donkey Team](https://pixeldonkeystudio.gumroad.com/l/amyjyh)** — $19 手册：在一块 16 GB 显卡上跑完整本地 AI 团队
 - **[pixeldonkeystudio.com](https://pixeldonkeystudio.com)** — 工具、模板、游戏与设计
 

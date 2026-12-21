@@ -5,11 +5,11 @@ English | [简体中文](README.zh-CN.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#install)
-[![Tests: 17 passing](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](#development)
+[![Tests: 19 passing](https://img.shields.io/badge/tests-19%20passing-brightgreen.svg)](#development)
 
 **Before you run a GGUF on your 8/16 GB GPU, check whether it is trying to run you.**
 
-![gguf-guard terminal demo](assets/demo.gif)
+![gguf-guard terminal demo](assets/demo.svg)
 
 ```bash
 pip install . && gguf-guard scan model.gguf
@@ -116,10 +116,10 @@ PE payload, truncated, unknown tensor type) — no real model files needed.
 Free tools for the 8/16 GB local-AI sweet spot — measured on real hardware,
 not estimated:
 
-- **[gguf-guard](https://github.com/lyklm/gguf-guard)** — scan a GGUF before you run it (chat_template, trailing bytes, Modelfile)
-- **[local-donkey-skills](https://github.com/lyklm/local-donkey-skills)** — six agent skills for 8/16 GB local AI
-- **[Local LLM Fit Checker](https://huggingface.co/spaces/lyklm/local-llm-fit-checker)** — will it fit your GPU? + GGUF template scan in the browser
-- **[gguf-guard on Hugging Face](https://huggingface.co/spaces/lyklm/gguf-guard)** — paste-and-scan, nothing uploaded
+- **[gguf-guard](https://github.com/PixelDonkeyStudio/gguf-guard)** — scan a GGUF before you run it (chat_template, trailing bytes, Modelfile)
+- **[local-donkey-skills](https://github.com/PixelDonkeyStudio/local-donkey-skills)** — six agent skills for 8/16 GB local AI
+- **[Local LLM Fit Checker](https://huggingface.co/spaces/PixelDonkeyStudio/local-llm-fit-checker)** — will it fit your GPU? + GGUF template scan in the browser
+- **[gguf-guard on Hugging Face](https://huggingface.co/spaces/PixelDonkeyStudio/gguf-guard)** — paste-and-scan, nothing uploaded
 - **[Local Donkey Team](https://pixeldonkeystudio.gumroad.com/l/amyjyh)** — the $19 playbook: run a full local AI work crew on one 16 GB GPU
 - **[pixeldonkeystudio.com](https://pixeldonkeystudio.com)** — tools, templates, games & design
 
