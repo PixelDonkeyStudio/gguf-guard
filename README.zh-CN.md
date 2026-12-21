@@ -2,7 +2,23 @@
 
 [English](README.md) | 简体中文
 
+[![许可证: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![依赖: 无](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#安装)
+[![测试: 17 通过](https://img.shields.io/badge/tests-17%20passing-brightgreen.svg)](#开发)
+
 **在 8/16 GB 显卡上运行 GGUF 之前，先检查它是不是想反过来运行你。**
+
+![gguf-guard 终端演示](assets/demo.gif)
+
+```bash
+pip install . && gguf-guard scan model.gguf
+```
+
+一条命令。零依赖。不执行、不渲染、不下载任何东西——不加载权重，
+只解析 GGUF 头部和张量表。判定对 CI 友好：`CLEAN` 0 ·
+`SUSPICIOUS` 1 · `MALICIOUS` 2 · `INCOMPLETE` 3，
+`--json` 供 Agent 和流水线消费。
 
 `gguf-guard` 是一个小巧、无依赖的本地大模型文件静态扫描器，专门检查
 模型文件里加载器不会展示给你、却可能藏着指令或载荷的地方：
@@ -89,6 +105,18 @@ python -m unittest discover -s tests -v
 
 测试构建完全合成的 GGUF 文件（干净、投毒模板、尾部 PE 载荷、
 截断、未知张量类型）——不需要真实模型文件。
+
+
+## PixelDonkeyStudio 更多工具
+
+面向 8/16 GB 本地 AI 甜点区的免费工具——真机实测，不是估算：
+
+- **[gguf-guard](https://github.com/lyklm/gguf-guard)** — 运行前扫描 GGUF（chat_template、尾部字节、Modelfile）
+- **[local-donkey-skills](https://github.com/lyklm/local-donkey-skills)** — 六个 8/16 GB 本地 AI Agent 技能
+- **[Local LLM Fit Checker](https://huggingface.co/spaces/lyklm/local-llm-fit-checker)** — 你的显卡装得下吗？+ 浏览器内模板扫描
+- **[gguf-guard Hugging Face 版](https://huggingface.co/spaces/lyklm/gguf-guard)** — 粘贴即扫，不上传
+- **[Local Donkey Team](https://pixeldonkeystudio.gumroad.com/l/amyjyh)** — $19 手册：在一块 16 GB 显卡上跑完整本地 AI 团队
+- **[pixeldonkeystudio.com](https://pixeldonkeystudio.com)** — 工具、模板、游戏与设计
 
 ## 许可证
 
